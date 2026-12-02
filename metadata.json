@@ -1,0 +1,6 @@
+{
+  "name": "StackSoul",
+  "description": "Online and corporate IT coaching institute offering live instructor-led batches, real-time partner projects, 24/7 support, and interview assistance in AWS, DevOps, Java, Azure, Full Stack, Python, and SAP ABAP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
