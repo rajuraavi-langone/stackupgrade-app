@@ -15,7 +15,7 @@ export function SupportWidget({ onOpenEnquire }: SupportWidgetProps) {
     QUICK_SUPPORT_ANSWERS[0];
 
   const whatsappUrl = `https://wa.me/${INSTITUTE_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-    'Hi StackSoul, I would like details on upcoming online live batches and syllabus.'
+    'Hi StackUpgrade, I would like details on upcoming online live batches and syllabus.'
   )}`;
 
   return (
@@ -23,12 +23,12 @@ export function SupportWidget({ onOpenEnquire }: SupportWidgetProps) {
       {chatOpen && (
         <div
           role="dialog"
-          aria-label="StackSoul Quick Support"
+          aria-label="StackUpgrade Quick Support"
           className="fixed bottom-20 right-4 sm:right-6 z-40 w-[calc(100vw-2rem)] max-w-sm bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden"
         >
           <div className="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between">
             <div>
-              <div className="font-display text-sm font-bold">StackSoul Admissions Desk</div>
+              <div className="font-display text-sm font-bold">StackUpgrade Admissions Desk</div>
               <div className="text-xs text-slate-300">24/7 Support · {INSTITUTE_CONTACT.phoneDisplay}</div>
             </div>
             <button
@@ -97,12 +97,12 @@ export function SupportWidget({ onOpenEnquire }: SupportWidgetProps) {
       <div className="fixed bottom-4 right-4 sm:right-6 z-30 flex items-center gap-2">
         <button
           type="button"
-          aria-label="Chat with StackSoul"
+          aria-label="Chat with StackUpgrade"
           onClick={() => setChatOpen((prev) => !prev)}
           className="h-10 px-3.5 rounded-xl bg-[#0F1E3D] sm:bg-white border border-slate-900/10 sm:border-slate-200 text-white sm:text-[#0F172A] hover:bg-slate-800 sm:hover:bg-teal-50 shadow-md inline-flex items-center gap-2 text-xs font-semibold transition-colors cursor-pointer"
         >
           <MessageSquare className="w-4 h-4 sm:text-[#0F766E]" />
-          <span className="hidden sm:inline">Chat with StackSoul</span>
+          <span className="hidden sm:inline">Chat with StackUpgrade</span>
           <span className="sm:hidden">Quick Help</span>
         </button>
 

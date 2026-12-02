@@ -12,7 +12,7 @@ import {
 } from './validation';
 
 test('email and phone validators accept valid formats and reject invalid inputs', () => {
-  assert.equal(isValidEmail('learner@stacksoul.in'), true);
+  assert.equal(isValidEmail('learner@stackupgrade.in'), true);
   assert.equal(isValidEmail('invalid-email'), false);
   assert.equal(isValidPhone('+91 90528 16385'), true);
   assert.equal(isValidPhone('12345'), false);

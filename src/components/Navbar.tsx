@@ -58,7 +58,7 @@ export function Navbar({
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-8">
         <a
           href="/"
-          aria-label="StackSoul Home"
+          aria-label="StackUpgrade Home"
           onClick={(e) => {
             e.preventDefault();
             handleSectionLink();

@@ -16,7 +16,7 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
           <div className="md:col-span-4 space-y-4">
             <a
               href="/"
-              aria-label="StackSoul Home"
+              aria-label="StackUpgrade Home"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateHome();
@@ -36,7 +36,7 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
                 href="https://www.linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="StackSoul on LinkedIn"
+                aria-label="StackUpgrade on LinkedIn"
                 className="hover:text-[#0F766E] transition-colors"
               >
                 LinkedIn
@@ -48,7 +48,7 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
                 href="https://www.instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="StackSoul on Instagram"
+                aria-label="StackUpgrade on Instagram"
                 className="hover:text-[#0F766E] transition-colors"
               >
                 Instagram
@@ -60,7 +60,7 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with StackSoul on WhatsApp"
+                aria-label="Chat with StackUpgrade on WhatsApp"
                 className="hover:text-[#0F766E] transition-colors"
               >
                 WhatsApp
@@ -179,7 +179,7 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
         </div>
 
         <div className="mt-12 pt-6 border-t border-slate-900/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© 2026 StackSoul. All rights reserved.</p>
+          <p>© 2026 StackUpgrade. All rights reserved.</p>
           <p>Online classes with batches · Real time projects, Interviews and Job Support</p>
         </div>
       </div>

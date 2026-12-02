@@ -413,7 +413,7 @@ export function ReviewModal({ isOpen, onClose, onAddReview }: ReviewModalProps) 
             rows={4}
             value={quote}
             onChange={(e) => setQuote(e.target.value)}
-            placeholder="Share how StackSoul live batches, diagrams, projects, or interview prep helped you..."
+            placeholder="Share how StackUpgrade live batches, diagrams, projects, or interview prep helped you..."
             className="w-full px-3.5 py-2.5 text-sm bg-[#F7F9FC] border border-slate-200 rounded-lg focus:outline-none focus:border-[#0F766E] focus:bg-white resize-none"
           />
           {errors.quote && <p className="text-xs text-red-600 mt-1">{errors.quote}</p>}

@@ -102,7 +102,7 @@ export function TestimonialsSection({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-mono text-slate-500">
-                      StackSoul <span aria-hidden="true">·</span> {item.course}
+                      StackUpgrade <span aria-hidden="true">·</span> {item.course}
                     </span>
                     <div
                       className="flex items-center gap-0.5 text-amber-500"

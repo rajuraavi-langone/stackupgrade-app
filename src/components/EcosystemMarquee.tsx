@@ -30,7 +30,7 @@ export function EcosystemMarquee({ onJumpToSection }: EcosystemMarqueeProps) {
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto mt-3">
           Our hiring partners are dedicated to fostering cloud, DevOps, and software engineering
-          talent and helping StackSoul learners launch rewarding IT careers.
+          talent and helping StackUpgrade learners launch rewarding IT careers.
         </p>
       </div>
 

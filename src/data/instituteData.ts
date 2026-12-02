@@ -84,13 +84,13 @@ export interface HiringPartner {
 }
 
 export const INSTITUTE_CONTACT = {
-  brand: 'StackSoul',
+  brand: 'StackUpgrade',
   tagline: 'Get Skilled. Master Your Passion.',
   phoneDisplay: '+91 90528 16385',
   phoneHref: 'tel:+919052816385',
   whatsappNumber: '919052816385',
-  email: 'stacksoul@gmail.com',
-  emailHref: 'mailto:stacksoul@gmail.com',
+  email: 'stackupgrade@gmail.com',
+  emailHref: 'mailto:stackupgrade@gmail.com',
   location: 'Hyderabad, India',
   trainedStat: '3000+ Trained and 2000+ Got Better Jobs',
 };
@@ -98,7 +98,7 @@ export const INSTITUTE_CONTACT = {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
-    kicker: 'StackSoul · Online Live Batches',
+    kicker: 'StackUpgrade · Online Live Batches',
     headlinePrimary: 'Get Skilled.',
     headlineAccent: 'Master Your Passion.',
     description:
@@ -108,7 +108,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       { title: '3000+ Learners Trained', subtitle: '2000+ placed in leading global IT teams' },
     ],
     imageUrl: '/src/assets/images/mentor_cohort_hero_1796197332599.jpg',
-    imageAlt: 'Five StackSoul software engineering mentors and cloud architects standing together in a Hyderabad studio office',
+    imageAlt: 'Five StackUpgrade software engineering mentors and cloud architects standing together in a Hyderabad studio office',
   },
   {
     id: 'slide-2',
@@ -676,7 +676,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
     title: '24/7 Live Student Support Team',
     subtitle: 'Dedicated mentors whenever lab or concept blockers arise',
     description:
-      'Got queries? Our 24/7 live support team goes the extra mile so you have an easy, confident, and uninterrupted learning experience with StackSoul.',
+      'Got queries? Our 24/7 live support team goes the extra mile so you have an easy, confident, and uninterrupted learning experience with StackUpgrade.',
     bullets: [
       'Fast resolution for cloud lab, pipeline, and environment issues',
       '1-on-1 concept reinforcement sessions when you need extra clarity',
@@ -779,7 +779,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     course: 'AWS & DevOps',
     rating: 5,
     quote:
-      'StackSoul training is best, rock solid basics. AWS and DevOps training I have joined – StackSoul training is best, rock solid basics and expert level explanation with diagrams, the foundation for AWS and DevOps what StackSoul provided was utmost best, keep training like this StackSoul Thank you!',
+      'StackUpgrade training is best, rock solid basics. AWS and DevOps training I have joined – StackUpgrade training is best, rock solid basics and expert level explanation with diagrams, the foundation for AWS and DevOps what StackUpgrade provided was utmost best, keep training like this StackUpgrade Thank you!',
   },
   {
     id: 'rev-2',
@@ -789,7 +789,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     course: 'AWS & DevOps',
     rating: 5,
     quote:
-      'Excellent in approach to teaching all the concepts. I opted for AWS and DevOps courses offered by StackSoul. The approach to teaching all the concepts was excellent. Kudos and I highly recommend getting your training done from this institute. Thank you.',
+      'Excellent in approach to teaching all the concepts. I opted for AWS and DevOps courses offered by StackUpgrade. The approach to teaching all the concepts was excellent. Kudos and I highly recommend getting your training done from this institute. Thank you.',
   },
   {
     id: 'rev-3',
@@ -799,7 +799,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     course: 'AWS',
     rating: 5,
     quote:
-      'Wonderful experience with StackSoul. It was a wonderful experience with StackSoul, AWS was taught very well and all the concepts are clear.',
+      'Wonderful experience with StackUpgrade. It was a wonderful experience with StackUpgrade, AWS was taught very well and all the concepts are clear.',
   },
   {
     id: 'rev-4',
@@ -809,7 +809,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     course: 'AWS',
     rating: 5,
     quote:
-      'Recommended to all who are looking for an AWS course. I joined the AWS class one month ago, and our StackSoul trainer covered all topics which are required for the course and explained very well with examples. I had a great experience. Recommended to all who are looking for an AWS course.',
+      'Recommended to all who are looking for an AWS course. I joined the AWS class one month ago, and our StackUpgrade trainer covered all topics which are required for the course and explained very well with examples. I had a great experience. Recommended to all who are looking for an AWS course.',
   },
   {
     id: 'rev-5',
@@ -819,7 +819,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     course: 'IT Foundation',
     rating: 5,
     quote:
-      'Thanks to StackSoul. The excellent teaching style and being a non-IT professional. I can say the best institute to gain knowledge from.',
+      'Thanks to StackUpgrade. The excellent teaching style and being a non-IT professional. I can say the best institute to gain knowledge from.',
   },
   {
     id: 'rev-6',
@@ -829,7 +829,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     course: 'Cloud & Engineering',
     rating: 5,
     quote:
-      'Teaching skills are too good. StackSoul is having good knowledge. The teaching skills are too good.',
+      'Teaching skills are too good. StackUpgrade is having good knowledge. The teaching skills are too good.',
   },
   {
     id: 'rev-7',
@@ -857,7 +857,7 @@ export const FEATURED_ARTICLE = {
     'Amazon Web Services (AWS) officially launched its second cloud infrastructure region in India—the AWS Asia Pacific (Hyderabad) Region (ap-south-2)—comprising three independent Availability Zones designed for ultra-low latency, fault tolerance, and data residency.',
     'Alongside the regional launch, AWS announced a planned capital investment of Rs 36,000 crore (approximately $4.4 billion USD) in India by 2030, accelerating cloud migration across financial services, healthcare, public sector, and high-growth technology enterprises.',
     'For cloud and DevOps engineers based in Hyderabad and across India, local multi-AZ availability translates directly into sustained enterprise demand for certified AWS architects, CI/CD automation specialists, Kubernetes engineers, and cloud-native full-stack developers.',
-    'At StackSoul in Hyderabad, our AWS and DevOps training tracks are built directly around real-world multi-AZ architectures, disaster recovery topologies, and partner-led deployments so learners are prepared for the projects hiring teams are building right now.',
+    'At StackUpgrade in Hyderabad, our AWS and DevOps training tracks are built directly around real-world multi-AZ architectures, disaster recovery topologies, and partner-led deployments so learners are prepared for the projects hiring teams are building right now.',
   ],
 };
 

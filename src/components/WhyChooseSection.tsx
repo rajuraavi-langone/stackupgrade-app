@@ -19,7 +19,7 @@ export function WhyChooseSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
-              Why Choose StackSoul
+              Why Choose StackUpgrade
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] text-balance">
               Everything You Need to Succeed
@@ -144,7 +144,7 @@ export function WhyChooseSection({
               <div className="relative h-40 bg-slate-900 overflow-hidden">
                 <img
                   src="/src/assets/images/hero_coaching_studio_1796195800546.jpg"
-                  alt="Senior StackSoul trainer guiding learners on cloud architecture diagrams"
+                  alt="Senior StackUpgrade trainer guiding learners on cloud architecture diagrams"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

@@ -17,7 +17,7 @@ export function JourneySection({ onOpenEnquire }: JourneySectionProps) {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
-            How StackSoul Works
+            How StackUpgrade Works
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] text-balance">
             Your <span className="text-[#0F766E]">5-Step</span> Journey to Get Skilled &amp; Hired
