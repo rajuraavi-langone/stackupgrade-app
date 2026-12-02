@@ -19,7 +19,6 @@ export function HeroSection({
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Callback form state
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -88,7 +87,6 @@ export function HeroSection({
 
   return (
     <section className="relative bg-[#0B1528] text-white overflow-hidden">
-      {/* Full-Bleed Hero Stage with Mentor Cohort Photography + Dark Readable Scrim */}
       <div className="relative min-h-[580px] flex items-center">
         <AnimatePresence mode="wait">
           <motion.img
@@ -104,7 +102,6 @@ export function HeroSection({
           />
         </AnimatePresence>
 
-        {/* Measured Layered Scrims Ensuring High Text Contrast Over Real Studio Photography */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#081224]/90 via-[#0B172E]/70 to-[#0B172E]/55"
@@ -116,7 +113,6 @@ export function HeroSection({
 
         <div className="relative z-10 max-w-[1200px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left 7 Columns: Energetic Coaching Headline, Value & Controls */}
             <div
               className="lg:col-span-7 flex flex-col justify-between gap-6"
               onMouseEnter={() => setIsPaused(true)}
@@ -146,7 +142,6 @@ export function HeroSection({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Primary Career Teal CTA & Crisp Secondary Outline CTA */}
               <div className="flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
@@ -165,7 +160,6 @@ export function HeroSection({
                 </button>
               </div>
 
-              {/* Active Slide Proof Strip */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {activeSlide.highlights.map((item) => (
                   <div
@@ -178,7 +172,6 @@ export function HeroSection({
                 ))}
               </div>
 
-              {/* Track Quick Jump + Slide Pagination */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/15">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-slate-300">
                   {COURSES.map((c, idx) => (
@@ -241,7 +234,6 @@ export function HeroSection({
               </div>
             </div>
 
-            {/* Right 5 Columns: Crisp White Request a Callback Lead Form Card */}
             <div className="lg:col-span-5 flex">
               <div className="w-full bg-white text-[#0F172A] border border-white/20 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl shadow-black/45">
                 <div>
@@ -393,7 +385,6 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Signature Academic Indigo-to-Teal Outcome Strip Immediately Beneath Hero */}
       <div className="relative z-10 bg-gradient-to-r from-[#1E3A8A] via-[#0E7490] to-[#0F766E] text-white">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-white/25">

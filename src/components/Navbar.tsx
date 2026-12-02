@@ -56,7 +56,6 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Logo */}
         <a
           href="/"
           aria-label="StackSoul Home"
@@ -69,7 +68,6 @@ export function Navbar({
           <StackSoulLogo size="header" />
         </a>
 
-        {/* Zone 2: 5 concise single-line nav links */}
         <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
           <button
             type="button"
@@ -166,7 +164,6 @@ export function Navbar({
           </button>
         </nav>
 
-        {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -188,7 +185,6 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-4">
           <div className="flex flex-col gap-1">

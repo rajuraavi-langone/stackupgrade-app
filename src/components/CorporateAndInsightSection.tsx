@@ -65,11 +65,9 @@ export function CorporateAndInsightSection({
 
   return (
     <>
-      {/* Corporate Training Section */}
       <section id="corporate-training" className="py-20 bg-white border-b border-slate-900/[0.08]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            {/* Left Editorial Narrative + Studio Image */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
@@ -105,7 +103,6 @@ export function CorporateAndInsightSection({
               </div>
             </div>
 
-            {/* Right Column: Corporate Training Request Form */}
             <div className="lg:col-span-6 flex">
               <div className="w-full bg-[#F7F9FC] border border-slate-200/90 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xs">
                 <div>
@@ -250,11 +247,9 @@ export function CorporateAndInsightSection({
         </div>
       </section>
 
-      {/* Cloud Infrastructure Milestone & Featured Article */}
       <section className="py-20 bg-[#F7F9FC] border-b border-slate-200/80">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-xs">
-            {/* Left: Architectural Hyderabad AWS Infrastructure Visual */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-5">
               <div className="relative rounded-xl overflow-hidden border border-slate-200 aspect-[4/3]">
                 <img
@@ -305,7 +300,6 @@ export function CorporateAndInsightSection({
               </div>
             </div>
 
-            {/* Right: Article Narrative & Actions */}
             <div className="lg:col-span-7 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">

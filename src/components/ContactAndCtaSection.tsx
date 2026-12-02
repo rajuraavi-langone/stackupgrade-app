@@ -63,11 +63,9 @@ export function ContactAndCtaSection({ onOpenEnquire }: ContactAndCtaSectionProp
 
   return (
     <>
-      {/* Contact & Enquiry Section */}
       <section id="contact" className="py-20 bg-white border-b border-slate-900/[0.08]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            {/* Left Contact Info */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-8">
               <div className="space-y-4">
                 <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
@@ -125,7 +123,6 @@ export function ContactAndCtaSection({ onOpenEnquire }: ContactAndCtaSectionProp
               </div>
             </div>
 
-            {/* Right: Course Enquiry Form */}
             <div className="lg:col-span-7 flex">
               <div className="w-full bg-[#F7F9FC] border border-slate-900/[0.08] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                 <div>
@@ -278,7 +275,6 @@ export function ContactAndCtaSection({ onOpenEnquire }: ContactAndCtaSectionProp
         </div>
       </section>
 
-      {/* Final Call-to-Action Banner */}
       <section className="py-16 bg-[#0B1528] text-white">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

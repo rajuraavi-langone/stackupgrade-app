@@ -106,9 +106,12 @@ async function startServer() {
       });
     }
 
-    const prefix =
-      source === 'enquire_modal' ? 'SYL' : source === 'contact_form' ? 'ENQ' : 'CB';
-    const referenceCode = generateReferenceCode(prefix);
+    const sourcePrefixes: Record<string, string> = {
+      enquire_modal: 'SYL',
+      contact_form: 'ENQ',
+      course_page: 'PRG',
+    };
+    const referenceCode = generateReferenceCode(sourcePrefixes[source] || 'CB');
 
     const row: Record<string, string> = {
       name,

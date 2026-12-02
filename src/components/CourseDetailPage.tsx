@@ -9,7 +9,8 @@ import {
   Layers,
 } from 'lucide-react';
 import { COURSES, CourseProgram, JOURNEY_STEPS } from '../data/instituteData';
-import { generateReferenceCode, validateCallbackForm } from '../utils/validation';
+import { ApiSubmissionError, submitEnquiry } from '../utils/apiClient';
+import { validateCallbackForm } from '../utils/validation';
 import { CourseArtwork } from './CourseArtwork';
 
 interface CourseDetailPageProps {
@@ -27,13 +28,14 @@ export function CourseDetailPage({
 }: CourseDetailPageProps) {
   const [openModuleId, setOpenModuleId] = useState<string>(course.curriculum[0]?.id ?? '');
 
-  // Pre-filled enquiry form state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [selectedCourse, setSelectedCourse] = useState(course.title);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   useEffect(() => {
@@ -41,6 +43,7 @@ export function CourseDetailPage({
     setOpenModuleId(course.curriculum[0]?.id ?? '');
     setSubmittedRef(null);
     setErrors({});
+    setSubmitError(null);
   }, [course]);
 
   const otherCourses = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);
@@ -48,7 +51,7 @@ export function CourseDetailPage({
     ['01', '03', '04', '05'].includes(s.stepNumber)
   );
 
-  const handleEnquirySubmit = (e: React.FormEvent) => {
+  const handleEnquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const res = validateCallbackForm(
       { name, email, phone, course: selectedCourse, message },
@@ -59,12 +62,40 @@ export function CourseDetailPage({
       return;
     }
     setErrors({});
-    setSubmittedRef(generateReferenceCode('PRG'));
+    setSubmitError(null);
+    setIsSubmitting(true);
+    try {
+      const response = await submitEnquiry({
+        name,
+        email,
+        phone,
+        course: selectedCourse,
+        message,
+        source: 'course_page',
+      });
+      setSubmittedRef(response.referenceCode);
+    } catch (err) {
+      if (err instanceof ApiSubmissionError && err.fieldErrors) {
+        setErrors(err.fieldErrors);
+      }
+      setSubmitError(err instanceof Error ? err.message : 'Unable to submit right now.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleResetEnquiry = () => {
+    setSubmittedRef(null);
+    setName('');
+    setEmail('');
+    setPhone('');
+    setMessage('');
+    setErrors({});
+    setSubmitError(null);
   };
 
   return (
     <div className="bg-[#F7F9FC]">
-      {/* Dark Architectural Course Hero */}
       <section className="bg-[#0B1528] text-white border-b border-white/10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <button
@@ -141,12 +172,9 @@ export function CourseDetailPage({
         </div>
       </section>
 
-      {/* Curriculum, Schedule & Enquiry Split */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left 7 Columns: Curriculum Accordion, Partner Project, Batches & Included */}
           <div className="lg:col-span-7 space-y-10">
-            {/* Interactive Module Curriculum */}
             <div className="bg-white border border-slate-900/[0.08] rounded-2xl p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#0F766E] uppercase tracking-wider">
@@ -164,7 +192,6 @@ export function CourseDetailPage({
                 </p>
               </div>
 
-              {/* Accordion Modules */}
               <div className="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
                 {course.curriculum.map((mod) => {
                   const isOpen = openModuleId === mod.id;
@@ -207,7 +234,6 @@ export function CourseDetailPage({
                 })}
               </div>
 
-              {/* Tools & Live Project Box */}
               <div className="space-y-4 pt-2">
                 <div>
                   <div className="text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">
@@ -242,7 +268,6 @@ export function CourseDetailPage({
               </div>
             </div>
 
-            {/* Upcoming Batches */}
             <div className="bg-white border border-slate-900/[0.08] rounded-2xl p-6 sm:p-8 space-y-5">
               <div className="flex items-center gap-2 text-xs font-mono text-[#0F766E] uppercase tracking-wider">
                 <Clock className="w-3.5 h-3.5" />
@@ -278,7 +303,6 @@ export function CourseDetailPage({
               </div>
             </div>
 
-            {/* What's Included With Your Training */}
             <div className="space-y-5">
               <h2 className="font-display text-2xl font-bold text-[#0F172A]">
                 What&apos;s Included With Your Training
@@ -300,7 +324,6 @@ export function CourseDetailPage({
             </div>
           </div>
 
-          {/* Right 5 Columns: Pre-filled Course Enquiry Form */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <div className="bg-white border border-slate-900/[0.08] rounded-2xl p-6 sm:p-8 shadow-sm">
               <div className="pb-5 border-b border-slate-100">
@@ -330,7 +353,7 @@ export function CourseDetailPage({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setSubmittedRef(null)}
+                    onClick={handleResetEnquiry}
                     className="w-full py-2.5 px-4 text-sm font-semibold text-[#0F172A] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
                   >
                     Send Another Enquiry
@@ -419,11 +442,21 @@ export function CourseDetailPage({
                     />
                   </div>
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"
+                    >
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-60 rounded-lg transition-colors cursor-pointer"
                   >
-                    Submit
+                    {isSubmitting ? 'Submitting...' : 'Submit'}
                   </button>
                 </form>
               )}
@@ -431,7 +464,6 @@ export function CourseDetailPage({
           </div>
         </div>
 
-        {/* Explore Other Courses */}
         <div className="mt-20 pt-12 border-t border-slate-200/80">
           <h2 className="font-display text-2xl font-bold text-[#0F172A] mb-6">
             Explore Other Courses

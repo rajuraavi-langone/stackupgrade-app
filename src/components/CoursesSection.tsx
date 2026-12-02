@@ -30,7 +30,6 @@ export function CoursesSection({
   return (
     <section id="trending-courses" className="py-20 bg-[#F7F9FC] border-b border-slate-200/80">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header & Interactive Filters */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="space-y-2 lg:max-w-xl">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
@@ -74,7 +73,6 @@ export function CoursesSection({
           </div>
         </div>
 
-        {/* Dynamic Bento Showcase Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {visibleCourses.map((course: CourseProgram, idx) => {
@@ -202,7 +200,6 @@ export function CoursesSection({
           </AnimatePresence>
         </div>
 
-        {/* Bottom Guidance Row */}
         <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-slate-200/80">
           <p className="text-sm text-slate-600">
             Not sure which track aligns best with your background? Speak directly with an academic counselor.

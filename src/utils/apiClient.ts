@@ -3,7 +3,7 @@ import { CallbackPayload, CorporatePayload, ReviewPayload } from './validation';
 
 export interface EnquirySubmission extends CallbackPayload {
   batchPreference?: string;
-  source?: 'hero_callback' | 'contact_form' | 'enquire_modal';
+  source?: 'hero_callback' | 'contact_form' | 'enquire_modal' | 'course_page';
 }
 
 export class ApiSubmissionError extends Error {

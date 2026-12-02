@@ -36,7 +36,6 @@ export function TestimonialsSection({
   return (
     <section id="testimonials" className="py-20 bg-[#F7F9FC] border-b border-slate-200/80">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header & Aggregate Proof + Filter Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="space-y-3 max-w-xl">
             <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
@@ -86,7 +85,6 @@ export function TestimonialsSection({
           </div>
         </div>
 
-        {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, idx) => (
@@ -145,7 +143,6 @@ export function TestimonialsSection({
           </AnimatePresence>
         </div>
 
-        {/* Dark High-Impact Write a Review Banner */}
         <div className="mt-10 bg-[#0F1E3D] text-white border border-slate-900 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
             <h3 className="font-display text-xl font-bold text-white">

@@ -20,7 +20,6 @@ export function SupportWidget({ onOpenEnquire }: SupportWidgetProps) {
 
   return (
     <>
-      {/* Chat Quick-Help Drawer */}
       {chatOpen && (
         <div
           role="dialog"
@@ -95,7 +94,6 @@ export function SupportWidget({ onOpenEnquire }: SupportWidgetProps) {
         </div>
       )}
 
-      {/* Restrained Floating Quick Actions */}
       <div className="fixed bottom-4 right-4 sm:right-6 z-30 flex items-center gap-2">
         <button
           type="button"

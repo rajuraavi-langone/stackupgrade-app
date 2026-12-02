@@ -6,7 +6,6 @@ import {
 import { PartnerLogoTile } from './PartnerLogoTile';
 
 interface EcosystemMarqueeProps {
-  onNavigateCourse: (slug: string) => void;
   onJumpToSection: (sectionId: string) => void;
 }
 
@@ -35,7 +34,6 @@ export function EcosystemMarquee({ onJumpToSection }: EcosystemMarqueeProps) {
         </p>
       </div>
 
-      {/* Continuous Moving Corporate Logo Tracks (One After Another) */}
       <div className="relative space-y-4 marquee-track">
         <div
           aria-hidden="true"
@@ -46,21 +44,18 @@ export function EcosystemMarquee({ onJumpToSection }: EcosystemMarqueeProps) {
           className="pointer-events-none absolute inset-y-0 right-0 w-14 sm:w-28 bg-gradient-to-l from-[#F7F9FC] to-transparent z-10"
         />
 
-        {/* Row 1: Moving Left */}
         <div className="flex w-max animate-marquee-left gap-4 pr-4">
           {[...HIRING_PARTNERS_ROW_1, ...HIRING_PARTNERS_ROW_1].map((partner, idx) => (
             <PartnerLogoTile key={`r1-${partner.id}-${idx}`} partner={partner} />
           ))}
         </div>
 
-        {/* Row 2: Moving Right */}
         <div className="flex w-max animate-marquee-right gap-4 pr-4">
           {[...HIRING_PARTNERS_ROW_2, ...HIRING_PARTNERS_ROW_2].map((partner, idx) => (
             <PartnerLogoTile key={`r2-${partner.id}-${idx}`} partner={partner} />
           ))}
         </div>
 
-        {/* Row 3: Moving Left (Staggered Speed) */}
         <div className="flex w-max animate-marquee-left-slow gap-4 pr-4">
           {[...HIRING_PARTNERS_ROW_3, ...HIRING_PARTNERS_ROW_3].map((partner, idx) => (
             <PartnerLogoTile key={`r3-${partner.id}-${idx}`} partner={partner} />
@@ -68,7 +63,6 @@ export function EcosystemMarquee({ onJumpToSection }: EcosystemMarqueeProps) {
         </div>
       </div>
 
-      {/* Quick Process Links */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-9">
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
           {PROCESS_LINKS.map((item, idx) => (

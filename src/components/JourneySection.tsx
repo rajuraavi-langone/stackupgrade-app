@@ -15,7 +15,6 @@ export function JourneySection({ onOpenEnquire }: JourneySectionProps) {
   return (
     <section className="py-20 bg-white border-b border-slate-200/80">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading Inspired by 10000coders Placement Process */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
             How StackSoul Works
@@ -29,9 +28,7 @@ export function JourneySection({ onOpenEnquire }: JourneySectionProps) {
           </p>
         </div>
 
-        {/* Horizontal 5-Card Connected Pipeline */}
         <div className="relative mb-8">
-          {/* Desktop Horizontal Connector Track */}
           <div
             aria-hidden="true"
             className="hidden lg:block absolute top-[38px] left-[10%] right-[10%] h-0.5 bg-slate-200"
@@ -92,7 +89,6 @@ export function JourneySection({ onOpenEnquire }: JourneySectionProps) {
           </div>
         </div>
 
-        {/* High-Impact Academic Navy Detail Canvas Directly Beneath Timeline */}
         <div className="bg-[#0F1E3D] text-white rounded-2xl p-7 sm:p-10 shadow-xl shadow-slate-900/15">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">

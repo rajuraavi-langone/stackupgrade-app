@@ -28,7 +28,6 @@ export default function App() {
   );
   const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS);
 
-  // Modal states
   const [enquireModal, setEnquireModal] = useState<{ open: boolean; course?: string }>({
     open: false,
   });
@@ -93,6 +92,10 @@ export default function App() {
     setTestimonials((prev) => [newReview, ...prev]);
   };
 
+  const openEnquireModal = (course?: string) => {
+    setEnquireModal({ open: true, course });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-white text-[#0F172A]">
@@ -100,7 +103,7 @@ export default function App() {
           activeSlug={activeSlug}
           onNavigateHome={handleNavigateHome}
           onNavigateCourse={handleNavigateCourse}
-          onOpenEnquire={(defaultCourse) => setEnquireModal({ open: true, course: defaultCourse })}
+          onOpenEnquire={openEnquireModal}
         />
 
         <main className="flex-1">
@@ -109,51 +112,38 @@ export default function App() {
               course={activeCourse}
               onBackHome={() => handleNavigateHome('trending-courses')}
               onNavigateCourse={handleNavigateCourse}
-              onOpenEnquire={(defaultCourse) =>
-                setEnquireModal({ open: true, course: defaultCourse })
-              }
+              onOpenEnquire={openEnquireModal}
             />
           ) : (
             <>
               <HeroSection
                 onExploreCourses={() => scrollToSection('trending-courses')}
                 onNavigateCourse={handleNavigateCourse}
-                onOpenEnquire={(defaultCourse) =>
-                  setEnquireModal({ open: true, course: defaultCourse })
-                }
+                onOpenEnquire={openEnquireModal}
               />
-              <EcosystemMarquee
-                onNavigateCourse={handleNavigateCourse}
-                onJumpToSection={scrollToSection}
-              />
+              <EcosystemMarquee onJumpToSection={scrollToSection} />
               <CoursesSection
                 onNavigateCourse={handleNavigateCourse}
-                onOpenEnquire={(defaultCourse) =>
-                  setEnquireModal({ open: true, course: defaultCourse })
-                }
+                onOpenEnquire={openEnquireModal}
                 onConnectClick={() => scrollToSection('contact')}
               />
-              <JourneySection
-                onOpenEnquire={() => setEnquireModal({ open: true })}
-              />
+              <JourneySection onOpenEnquire={() => openEnquireModal()} />
               <WhyChooseSection
-                onOpenEnquire={() => setEnquireModal({ open: true })}
+                onOpenEnquire={() => openEnquireModal()}
                 onJumpToTestimonials={() => scrollToSection('testimonials')}
                 onNavigateCourse={handleNavigateCourse}
               />
               <TestimonialsSection
                 testimonials={testimonials}
                 onOpenWriteReview={() => setReviewModalOpen(true)}
-                onOpenEnquire={() => setEnquireModal({ open: true })}
+                onOpenEnquire={() => openEnquireModal()}
                 onSelectTestimonial={(item) => setSelectedTestimonial(item)}
               />
               <CorporateAndInsightSection
                 onOpenArticle={() => setArticleModalOpen(true)}
                 onNavigateCourse={handleNavigateCourse}
               />
-              <ContactAndCtaSection
-                onOpenEnquire={() => setEnquireModal({ open: true })}
-              />
+              <ContactAndCtaSection onOpenEnquire={() => openEnquireModal()} />
             </>
           )}
         </main>
@@ -163,9 +153,8 @@ export default function App() {
           onNavigateCourse={handleNavigateCourse}
         />
 
-        <SupportWidget onOpenEnquire={() => setEnquireModal({ open: true })} />
+        <SupportWidget onOpenEnquire={() => openEnquireModal()} />
 
-        {/* Interactive Modals */}
         <EnquireModal
           isOpen={enquireModal.open}
           defaultCourse={enquireModal.course}

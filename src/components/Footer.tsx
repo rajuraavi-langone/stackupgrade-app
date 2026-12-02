@@ -13,7 +13,6 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
     <footer className="bg-white border-t border-slate-900/[0.08] text-slate-600">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          {/* Brand Summary */}
           <div className="md:col-span-4 space-y-4">
             <a
               href="/"
@@ -69,7 +68,6 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
             </div>
           </div>
 
-          {/* Courses Column */}
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0F172A]">Courses</h2>
             <ul className="space-y-2 text-sm">
@@ -90,7 +88,6 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
             </ul>
           </div>
 
-          {/* Explore Column */}
           <div className="md:col-span-2 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0F172A]">Explore</h2>
             <ul className="space-y-2 text-sm">
@@ -157,7 +154,6 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
             </ul>
           </div>
 
-          {/* Contact Details Column */}
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0F172A]">Contact Details</h2>
             <ul className="space-y-2 text-sm">

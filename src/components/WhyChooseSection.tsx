@@ -15,7 +15,6 @@ export function WhyChooseSection({
 }: WhyChooseSectionProps) {
   return (
     <section id="why-choose" className="bg-[#F7F9FC] border-b border-slate-200/80">
-      {/* Pillars Asymmetric Bento Grid */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div className="max-w-2xl space-y-2">
@@ -104,7 +103,6 @@ export function WhyChooseSection({
         </div>
       </div>
 
-      {/* 1:1 Mentorship & Learner Impact Showcase Strip */}
       <div className="bg-white border-t border-slate-200/80">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">

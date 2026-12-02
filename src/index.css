@@ -26,7 +26,6 @@
   text-wrap: balance;
 }
 
-/* Architectural Blueprint Grid Textures */
 .bg-arch-grid-dark {
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),

@@ -87,7 +87,6 @@ export function CourseArtwork({ slug, shortName, vendorLabel }: CourseArtworkPro
     <div
       className={`relative h-32 w-full rounded-xl overflow-hidden bg-gradient-to-br ${theme.bgClass} border border-slate-900/10 p-4 flex flex-col justify-between select-none`}
     >
-      {/* Architectural Topology Vector Pattern */}
       <svg
         aria-hidden="true"
         viewBox="0 0 320 128"
@@ -129,7 +128,6 @@ export function CourseArtwork({ slug, shortName, vendorLabel }: CourseArtworkPro
         />
       </svg>
 
-      {/* Top Metadata Strip */}
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="text-[11px] font-mono text-slate-300 tracking-wide truncate">
           {theme.codeTag}
@@ -142,7 +140,6 @@ export function CourseArtwork({ slug, shortName, vendorLabel }: CourseArtworkPro
         </span>
       </div>
 
-      {/* Bottom Track Identity */}
       <div className="relative z-10 flex items-baseline justify-between gap-2">
         <span className="font-display text-xl font-extrabold tracking-tight text-white">
           {shortName}
