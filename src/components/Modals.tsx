@@ -273,7 +273,7 @@ interface ReviewModalProps {
 
 export function ReviewModal({ isOpen, onClose, onAddReview }: ReviewModalProps) {
   const [name, setName] = useState('');
-  const [course, setCourse] = useState('AWS');
+  const [course, setCourse] = useState(COURSES[0].title);
   const [role, setRole] = useState('Student');
   const [rating, setRating] = useState(5);
   const [quote, setQuote] = useState('');
@@ -357,14 +357,11 @@ export function ReviewModal({ isOpen, onClose, onAddReview }: ReviewModalProps) 
               onChange={(e) => setCourse(e.target.value)}
               className="w-full px-3.5 py-2.5 text-sm bg-[#F7F9FC] border border-slate-200 rounded-lg focus:outline-none focus:border-[#0F766E] focus:bg-white"
             >
-              <option value="AWS">AWS</option>
-              <option value="AWS & DevOps">AWS &amp; DevOps</option>
-              <option value="DevOps">DevOps</option>
-              <option value="Java">Java</option>
-              <option value="Azure">Azure</option>
-              <option value="Full Stack">Full Stack</option>
-              <option value="Python">Python</option>
-              <option value="SAP ABAP">SAP ABAP</option>
+              {COURSES.map((c) => (
+                <option key={c.slug} value={c.title}>
+                  {c.title}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -491,7 +488,7 @@ export function ArticleModal({ isOpen, onClose, onExploreAws }: ArticleModalProp
           }}
           className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors cursor-pointer"
         >
-          <span>Explore AWS Training</span>
+          <span>Explore AWS DevOps</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

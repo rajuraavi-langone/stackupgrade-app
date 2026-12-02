@@ -110,7 +110,7 @@ export function Navbar({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute left-0 mt-3 w-80 bg-white border border-slate-200 rounded-xl shadow-xl p-2 z-50"
+                  className="absolute left-0 mt-3 w-80 max-h-[75vh] overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl p-2 z-50"
                 >
                   <div className="px-3 py-2 text-xs font-mono text-slate-500 border-b border-slate-100 mb-1">
                     All Training Programs
@@ -186,7 +186,7 @@ export function Navbar({
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-4">
+        <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-4 max-h-[calc(100vh-70px)] overflow-y-auto">
           <div className="flex flex-col gap-1">
             <button
               type="button"

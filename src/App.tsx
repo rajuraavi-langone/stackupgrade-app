@@ -168,7 +168,7 @@ export default function App() {
         <ArticleModal
           isOpen={articleModalOpen}
           onClose={() => setArticleModalOpen(false)}
-          onExploreAws={() => handleNavigateCourse('aws')}
+          onExploreAws={() => handleNavigateCourse('aws-devops')}
         />
         <TestimonialDetailModal
           testimonial={selectedTestimonial}

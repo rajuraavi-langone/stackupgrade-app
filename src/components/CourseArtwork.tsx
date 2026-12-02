@@ -1,4 +1,4 @@
-import { Cloud, Cpu, Database, GitBranch, Globe, Layers, Terminal } from 'lucide-react';
+import { Cloud, Cpu, Database, GitBranch, HardDrive, Layers, Network, Server, Terminal } from 'lucide-react';
 
 interface CourseArtworkProps {
   slug: string;
@@ -15,73 +15,95 @@ const THEME_CONFIG: Record<
     codeTag: string;
   }
 > = {
-  aws: {
+  'aws-devops': {
     bgClass: 'from-[#0B1528] via-[#132347] to-[#1E3A8A]',
     accentColor: '#FBBF24',
     secondaryColor: '#38BDF8',
-    codeTag: 'ap-south-2 · Multi-AZ',
+    codeTag: 'EKS · Terraform · CI/CD',
   },
-  devops: {
-    bgClass: 'from-[#09152B] via-[#0F2942] to-[#134E4A]',
-    accentColor: '#2DD4BF',
-    secondaryColor: '#34D399',
-    codeTag: 'CI/CD · EKS · GitOps',
-  },
-  java: {
-    bgClass: 'from-[#0B1528] via-[#1E293B] to-[#312E81]',
-    accentColor: '#A5B4FC',
-    secondaryColor: '#FBBF24',
-    codeTag: 'Java 17 · Spring Boot 3',
-  },
-  azure: {
+  'azure-devops': {
     bgClass: 'from-[#082F49] via-[#0C4A6E] to-[#1E3A8A]',
     accentColor: '#38BDF8',
     secondaryColor: '#2DD4BF',
-    codeTag: 'AZ-104 · AKS · Bicep',
+    codeTag: 'AZ-400 · AKS · Bicep',
   },
-  'full-stack': {
+  'gcp-devops': {
+    bgClass: 'from-[#09152B] via-[#0F2942] to-[#134E4A]',
+    accentColor: '#2DD4BF',
+    secondaryColor: '#34D399',
+    codeTag: 'GKE · Cloud Build · SRE',
+  },
+  'aws-data-eng': {
+    bgClass: 'from-[#0B1528] via-[#1E293B] to-[#312E81]',
+    accentColor: '#FBBF24',
+    secondaryColor: '#A5B4FC',
+    codeTag: 'Glue · PySpark · Redshift',
+  },
+  'azure-data-eng': {
     bgClass: 'from-[#0F1E3D] via-[#1E1B4B] to-[#0F766E]',
     accentColor: '#2DD4BF',
     secondaryColor: '#818CF8',
-    codeTag: 'React · Node · PostgreSQL',
+    codeTag: 'ADF · Databricks · Synapse',
   },
-  python: {
+  'gcp-data-eng': {
     bgClass: 'from-[#042F2E] via-[#0F1E3D] to-[#1E3A8A]',
     accentColor: '#34D399',
     secondaryColor: '#FBBF24',
-    codeTag: 'Python 3.12 · FastAPI',
+    codeTag: 'BigQuery · Dataflow · Beam',
   },
-  abap: {
+  ccna: {
     bgClass: 'from-[#0B1528] via-[#1E293B] to-[#0E7490]',
     accentColor: '#38BDF8',
+    secondaryColor: '#2DD4BF',
+    codeTag: '200-301 · OSPF · VLANs',
+  },
+  ccnp: {
+    bgClass: 'from-[#111827] via-[#1E293B] to-[#1D4ED8]',
+    accentColor: '#60A5FA',
     secondaryColor: '#FBBF24',
-    codeTag: 'S/4HANA · CDS · OData',
+    codeTag: 'ENCOR · BGP · MPLS',
+  },
+  'hardware-networking': {
+    bgClass: 'from-[#0F172A] via-[#1E293B] to-[#0F766E]',
+    accentColor: '#2DD4BF',
+    secondaryColor: '#FBBF24',
+    codeTag: 'BIOS · LAN · Windows AD',
+  },
+  'linux-administration': {
+    bgClass: 'from-[#09152B] via-[#1E293B] to-[#334155]',
+    accentColor: '#34D399',
+    secondaryColor: '#38BDF8',
+    codeTag: 'RHEL · LVM · Bash · SELinux',
   },
 };
 
 function CourseIcon({ slug, className }: { slug: string; className?: string }) {
   switch (slug) {
-    case 'aws':
+    case 'aws-devops':
       return <Cloud className={className} />;
-    case 'devops':
-      return <GitBranch className={className} />;
-    case 'java':
-      return <Cpu className={className} />;
-    case 'azure':
+    case 'azure-devops':
       return <Layers className={className} />;
-    case 'full-stack':
-      return <Globe className={className} />;
-    case 'python':
-      return <Terminal className={className} />;
-    case 'abap':
+    case 'gcp-devops':
+      return <GitBranch className={className} />;
+    case 'aws-data-eng':
+    case 'azure-data-eng':
+    case 'gcp-data-eng':
       return <Database className={className} />;
+    case 'ccna':
+      return <Network className={className} />;
+    case 'ccnp':
+      return <Server className={className} />;
+    case 'hardware-networking':
+      return <HardDrive className={className} />;
+    case 'linux-administration':
+      return <Terminal className={className} />;
     default:
-      return <Cloud className={className} />;
+      return <Cpu className={className} />;
   }
 }
 
 export function CourseArtwork({ slug, shortName, vendorLabel }: CourseArtworkProps) {
-  const theme = THEME_CONFIG[slug] || THEME_CONFIG.aws;
+  const theme = THEME_CONFIG[slug] || THEME_CONFIG['aws-devops'];
 
   return (
     <div

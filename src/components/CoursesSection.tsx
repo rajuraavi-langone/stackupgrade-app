@@ -13,8 +13,8 @@ interface CoursesSectionProps {
 const FILTERS: { id: 'all' | CourseCategory; label: string }[] = [
   { id: 'all', label: 'All Programs' },
   { id: 'cloud-devops', label: 'Cloud & DevOps' },
-  { id: 'software-fullstack', label: 'Software & Full Stack' },
-  { id: 'enterprise-erp', label: 'Enterprise ERP' },
+  { id: 'data-engineering', label: 'Data Engineering' },
+  { id: 'networking-linux', label: 'Networking & Linux' },
 ];
 
 export function CoursesSection({

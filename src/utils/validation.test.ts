@@ -34,7 +34,7 @@ test('validateCallbackForm catches empty fields and accepts valid submissions', 
       name: 'Akshay Reddy',
       phone: '+91 90528 16385',
       email: 'akshay@example.com',
-      course: 'AWS Course Training',
+      course: 'AWS DevOps',
     },
     true
   );
@@ -59,7 +59,7 @@ test('validateCorporateForm validates organization and requirements', () => {
     email: 'priya@acme.com',
     phone: '9876543210',
     company: 'Acme Cloud Systems',
-    requirement: 'Upskilling 25 engineers in AWS and Kubernetes over 6 weeks.',
+    requirement: 'Upskilling 25 engineers in AWS DevOps and Kubernetes over 6 weeks.',
   });
   assert.equal(valid.valid, true);
 });
@@ -91,8 +91,8 @@ test('validateReviewForm checks rating bounds and review length', () => {
 test('generateInitials and parseCourseSlugFromPath behave deterministically', () => {
   assert.equal(generateInitials('Shankar Patil'), 'SP');
   assert.equal(generateInitials('Ankit'), 'AN');
-  assert.equal(parseCourseSlugFromPath('/courses/aws'), 'aws');
-  assert.equal(parseCourseSlugFromPath('/courses/full-stack/'), 'full-stack');
+  assert.equal(parseCourseSlugFromPath('/courses/aws-devops'), 'aws-devops');
+  assert.equal(parseCourseSlugFromPath('/courses/linux-administration/'), 'linux-administration');
   assert.equal(parseCourseSlugFromPath('/'), null);
 });
 

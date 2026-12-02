@@ -214,7 +214,7 @@ export function CorporateAndInsightSection({
                           rows={4}
                           value={requirement}
                           onChange={(e) => setRequirement(e.target.value)}
-                          placeholder="Technologies (e.g. AWS, DevOps, Azure, Java, Python), team size, and goals..."
+                          placeholder="Technologies (e.g. AWS DevOps, Azure Data Eng, GCP, CCNA, Linux), team size, and goals..."
                           className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#0F766E] transition-colors resize-none"
                         />
                         {errors.requirement && (
@@ -326,10 +326,10 @@ export function CorporateAndInsightSection({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigateCourse('aws')}
+                  onClick={() => onNavigateCourse('aws-devops')}
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0F766E] bg-teal-50 hover:bg-teal-100 rounded-lg transition-colors cursor-pointer"
                 >
-                  <span>Explore AWS Training</span>
+                  <span>Explore AWS DevOps</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

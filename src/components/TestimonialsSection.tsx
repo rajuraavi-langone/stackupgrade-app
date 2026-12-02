@@ -10,7 +10,12 @@ interface TestimonialsSectionProps {
   onSelectTestimonial: (testimonial: Testimonial) => void;
 }
 
-const REVIEW_FILTERS = ['All Reviews', 'AWS', 'AWS & DevOps', 'General IT'] as const;
+const REVIEW_FILTERS = [
+  'All Reviews',
+  'Cloud & DevOps',
+  'Data Engineering',
+  'Networking & Linux',
+] as const;
 type ReviewFilter = (typeof REVIEW_FILTERS)[number];
 
 export function TestimonialsSection({
@@ -22,10 +27,16 @@ export function TestimonialsSection({
   const [filter, setFilter] = useState<ReviewFilter>('All Reviews');
 
   const filtered = testimonials.filter((item) => {
+    const courseLower = item.course.toLowerCase();
     if (filter === 'All Reviews') return true;
-    if (filter === 'AWS') return item.course.toLowerCase() === 'aws';
-    if (filter === 'AWS & DevOps') return item.course.toLowerCase().includes('devops');
-    return !item.course.toLowerCase().includes('aws');
+    if (filter === 'Cloud & DevOps') return courseLower.includes('devops');
+    if (filter === 'Data Engineering') return courseLower.includes('data eng');
+    return (
+      courseLower.includes('ccna') ||
+      courseLower.includes('ccnp') ||
+      courseLower.includes('hardware') ||
+      courseLower.includes('linux')
+    );
   });
 
   const avgRating =
