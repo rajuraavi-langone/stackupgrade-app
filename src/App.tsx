@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { COURSES, INITIAL_TESTIMONIALS, Testimonial } from './data/instituteData';
 import { fetchReviews, mergeTestimonials } from './utils/apiClient';
-import { parseCourseSlugFromPath } from './utils/validation';
+import { isBrandDeckRoute, parseCourseSlugFromPath } from './utils/validation';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { EcosystemMarquee } from './components/EcosystemMarquee';
@@ -13,6 +13,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { CorporateAndInsightSection } from './components/CorporateAndInsightSection';
 import { ContactAndCtaSection } from './components/ContactAndCtaSection';
 import { CourseDetailPage } from './components/CourseDetailPage';
+import { BrandDeckPage } from './components/BrandDeckPage';
 import {
   ArticleModal,
   EnquireModal,
@@ -26,6 +27,9 @@ export default function App() {
   const [activeSlug, setActiveSlug] = useState<string | null>(() =>
     parseCourseSlugFromPath(window.location.pathname)
   );
+  const [showBrandDeck, setShowBrandDeck] = useState<boolean>(() =>
+    isBrandDeckRoute(window.location.pathname)
+  );
   const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS);
 
   const [enquireModal, setEnquireModal] = useState<{ open: boolean; course?: string }>({
@@ -38,6 +42,7 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       setActiveSlug(parseCourseSlugFromPath(window.location.pathname));
+      setShowBrandDeck(isBrandDeckRoute(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -69,6 +74,7 @@ export default function App() {
       window.history.pushState({}, '', '/');
     }
     setActiveSlug(null);
+    setShowBrandDeck(false);
     if (sectionId) {
       scrollToSection(sectionId);
     } else {
@@ -80,7 +86,15 @@ export default function App() {
     const validCourse = COURSES.find((c) => c.slug === slug);
     const targetSlug = validCourse ? validCourse.slug : COURSES[0].slug;
     window.history.pushState({}, '', `/courses/${targetSlug}`);
+    setShowBrandDeck(false);
     setActiveSlug(targetSlug);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenBrandDeck = () => {
+    window.history.pushState({}, '', '/brand-deck');
+    setActiveSlug(null);
+    setShowBrandDeck(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -107,7 +121,12 @@ export default function App() {
         />
 
         <main className="flex-1">
-          {activeCourse ? (
+          {showBrandDeck ? (
+            <BrandDeckPage
+              onBackHome={() => handleNavigateHome()}
+              onOpenEnquire={() => openEnquireModal()}
+            />
+          ) : activeCourse ? (
             <CourseDetailPage
               course={activeCourse}
               onBackHome={() => handleNavigateHome('trending-courses')}
@@ -132,6 +151,7 @@ export default function App() {
                 onOpenEnquire={() => openEnquireModal()}
                 onJumpToTestimonials={() => scrollToSection('testimonials')}
                 onNavigateCourse={handleNavigateCourse}
+                onOpenBrandDeck={handleOpenBrandDeck}
               />
               <TestimonialsSection
                 testimonials={testimonials}
@@ -151,6 +171,7 @@ export default function App() {
         <Footer
           onNavigateHome={handleNavigateHome}
           onNavigateCourse={handleNavigateCourse}
+          onOpenBrandDeck={handleOpenBrandDeck}
         />
 
         <SupportWidget onOpenEnquire={() => openEnquireModal()} />

@@ -12,8 +12,9 @@ interface TestimonialsSectionProps {
 
 const REVIEW_FILTERS = [
   'All Reviews',
-  'Cloud & DevOps',
-  'Data Engineering',
+  'Cloud, DevOps & SRE',
+  'Data, BI & Analytics',
+  'AI & Fullstack',
   'Networking & Linux',
 ] as const;
 type ReviewFilter = (typeof REVIEW_FILTERS)[number];
@@ -29,8 +30,31 @@ export function TestimonialsSection({
   const filtered = testimonials.filter((item) => {
     const courseLower = item.course.toLowerCase();
     if (filter === 'All Reviews') return true;
-    if (filter === 'Cloud & DevOps') return courseLower.includes('devops');
-    if (filter === 'Data Engineering') return courseLower.includes('data eng');
+    if (filter === 'Cloud, DevOps & SRE') {
+      return (
+        courseLower.includes('devops') ||
+        courseLower.includes('sre') ||
+        courseLower.includes('kubops') ||
+        courseLower.includes('finops')
+      );
+    }
+    if (filter === 'Data, BI & Analytics') {
+      return (
+        courseLower.includes('data') ||
+        courseLower.includes('snowflake') ||
+        courseLower.includes('power bi') ||
+        courseLower.includes('analytics')
+      );
+    }
+    if (filter === 'AI & Fullstack') {
+      return (
+        courseLower.includes('claude') ||
+        courseLower.includes('gen-ai') ||
+        courseLower.includes('fullstack') ||
+        courseLower.includes('java') ||
+        courseLower.includes('python')
+      );
+    }
     return (
       courseLower.includes('ccna') ||
       courseLower.includes('ccnp') ||
@@ -48,7 +72,7 @@ export function TestimonialsSection({
     <section id="testimonials" className="py-20 bg-[#F7F9FC] border-b border-slate-200/80">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="space-y-3 max-w-xl">
+          <div className="space-y-3 lg:max-w-md">
             <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
               Students Speak · Testimonials
             </p>
@@ -74,7 +98,7 @@ export function TestimonialsSection({
           <div
             role="tablist"
             aria-label="Filter student testimonials"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 rounded-lg max-w-full"
+            className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 bg-slate-200/80 rounded-lg shrink-0 max-w-full"
           >
             {REVIEW_FILTERS.map((tab) => {
               const active = filter === tab;
@@ -85,7 +109,7 @@ export function TestimonialsSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab)}
-                  className={`px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active ? 'bg-[#0F766E] text-white shadow-xs' : 'text-slate-700 hover:text-[#0F172A]'
                   }`}
                 >
@@ -112,8 +136,8 @@ export function TestimonialsSection({
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-mono text-slate-500">
-                      StackUpgrade <span aria-hidden="true">·</span> {item.course}
+                    <span className="text-xs font-mono text-slate-500 truncate">
+                      {item.highlightFocus || 'Verified'} <span aria-hidden="true">·</span> {item.course}
                     </span>
                     <div
                       className="flex items-center gap-0.5 text-amber-500"

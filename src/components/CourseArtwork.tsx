@@ -1,4 +1,22 @@
-import { Cloud, Cpu, Database, GitBranch, HardDrive, Layers, Network, Server, Terminal } from 'lucide-react';
+import {
+  Activity,
+  BarChart3,
+  Bot,
+  Boxes,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  DollarSign,
+  GitBranch,
+  HardDrive,
+  Layers,
+  Network,
+  Server,
+  Snowflake,
+  Sparkles,
+  Terminal,
+} from 'lucide-react';
 
 interface CourseArtworkProps {
   slug: string;
@@ -75,11 +93,78 @@ const THEME_CONFIG: Record<
     secondaryColor: '#38BDF8',
     codeTag: 'RHEL · LVM · Bash · SELinux',
   },
+  'devops-multi-cloud': {
+    bgClass: 'from-[#0B1528] via-[#1D4ED8] to-[#0F766E]',
+    accentColor: '#FBBF24',
+    secondaryColor: '#2DD4BF',
+    codeTag: 'AWS + Azure + GCP · IaC',
+  },
+  'power-bi': {
+    bgClass: 'from-[#1E293B] via-[#78350F] to-[#0B1528]',
+    accentColor: '#FBBF24',
+    secondaryColor: '#F59E0B',
+    codeTag: 'Power Query · DAX · RLS',
+  },
+  sre: {
+    bgClass: 'from-[#09152B] via-[#134E4A] to-[#0F172A]',
+    accentColor: '#2DD4BF',
+    secondaryColor: '#FBBF24',
+    codeTag: 'SLOs · OpenTelemetry · Chaos',
+  },
+  snowflake: {
+    bgClass: 'from-[#082F49] via-[#0369A1] to-[#0F172A]',
+    accentColor: '#38BDF8',
+    secondaryColor: '#E0F2FE',
+    codeTag: 'Snowpipe · Streams · Snowpark',
+  },
+  'ai-claude-genai': {
+    bgClass: 'from-[#1E1B4B] via-[#4C1D95] to-[#0B1528]',
+    accentColor: '#F59E0B',
+    secondaryColor: '#2DD4BF',
+    codeTag: 'Claude · RAG · MCP · Agents',
+  },
+  'ai-devops-multi-cloud': {
+    bgClass: 'from-[#0B1528] via-[#312E81] to-[#0F766E]',
+    accentColor: '#2DD4BF',
+    secondaryColor: '#FBBF24',
+    codeTag: 'AIOps · LLMOps · Multi-Cloud',
+  },
+  'data-analytics-ai': {
+    bgClass: 'from-[#0F172A] via-[#0F766E] to-[#1E3A8A]',
+    accentColor: '#34D399',
+    secondaryColor: '#FBBF24',
+    codeTag: 'SQL · Python · BI · AI EDA',
+  },
+  kubops: {
+    bgClass: 'from-[#0B1528] via-[#1E3A8A] to-[#1E293B]',
+    accentColor: '#60A5FA',
+    secondaryColor: '#2DD4BF',
+    codeTag: 'CKA · Helm · ArgoCD · Istio',
+  },
+  finops: {
+    bgClass: 'from-[#064E3B] via-[#0F766E] to-[#0F172A]',
+    accentColor: '#FBBF24',
+    secondaryColor: '#34D399',
+    codeTag: 'CUR · OpenCost · Unit Economics',
+  },
+  'java-fullstack': {
+    bgClass: 'from-[#1E293B] via-[#7C2D12] to-[#0F172A]',
+    accentColor: '#FB923C',
+    secondaryColor: '#FBBF24',
+    codeTag: 'Java · Spring Boot · React',
+  },
+  'fullstack-python-ai': {
+    bgClass: 'from-[#0F1E3D] via-[#047857] to-[#1E1B4B]',
+    accentColor: '#34D399',
+    secondaryColor: '#FBBF24',
+    codeTag: 'FastAPI · React · pgvector AI',
+  },
 };
 
 function CourseIcon({ slug, className }: { slug: string; className?: string }) {
   switch (slug) {
     case 'aws-devops':
+    case 'devops-multi-cloud':
       return <Cloud className={className} />;
     case 'azure-devops':
       return <Layers className={className} />;
@@ -97,6 +182,24 @@ function CourseIcon({ slug, className }: { slug: string; className?: string }) {
       return <HardDrive className={className} />;
     case 'linux-administration':
       return <Terminal className={className} />;
+    case 'power-bi':
+    case 'data-analytics-ai':
+      return <BarChart3 className={className} />;
+    case 'sre':
+      return <Activity className={className} />;
+    case 'snowflake':
+      return <Snowflake className={className} />;
+    case 'ai-claude-genai':
+      return <Sparkles className={className} />;
+    case 'ai-devops-multi-cloud':
+      return <Bot className={className} />;
+    case 'kubops':
+      return <Boxes className={className} />;
+    case 'finops':
+      return <DollarSign className={className} />;
+    case 'java-fullstack':
+    case 'fullstack-python-ai':
+      return <Code2 className={className} />;
     default:
       return <Cpu className={className} />;
   }
@@ -162,8 +265,8 @@ export function CourseArtwork({ slug, shortName, vendorLabel }: CourseArtworkPro
         </span>
       </div>
 
-      <div className="relative z-10 flex items-baseline justify-between gap-2">
-        <span className="font-display text-xl font-extrabold tracking-tight text-white">
+      <div className="relative z-10 flex flex-col gap-0.5 min-w-0">
+        <span className="font-display text-[19px] leading-tight font-extrabold tracking-tight text-white truncate">
           {shortName}
         </span>
         <span className="text-[11px] font-mono text-slate-300/90 truncate">{vendorLabel}</span>

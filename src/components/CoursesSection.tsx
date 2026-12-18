@@ -12,8 +12,9 @@ interface CoursesSectionProps {
 
 const FILTERS: { id: 'all' | CourseCategory; label: string }[] = [
   { id: 'all', label: 'All Programs' },
-  { id: 'cloud-devops', label: 'Cloud & DevOps' },
-  { id: 'data-engineering', label: 'Data Engineering' },
+  { id: 'cloud-devops', label: 'Cloud, DevOps & SRE' },
+  { id: 'data-engineering', label: 'Data, BI & Analytics' },
+  { id: 'ai-fullstack', label: 'AI & Fullstack' },
   { id: 'networking-linux', label: 'Networking & Linux' },
 ];
 
@@ -76,7 +77,8 @@ export function CoursesSection({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {visibleCourses.map((course: CourseProgram, idx) => {
-              const isSpotlightLast = filter === 'all' && idx === visibleCourses.length - 1;
+              const isSpotlightLast =
+                visibleCourses.length % 3 === 1 && idx === visibleCourses.length - 1;
               return (
                 <motion.article
                   key={course.slug}

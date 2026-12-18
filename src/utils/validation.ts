@@ -130,6 +130,10 @@ export function parseCourseSlugFromPath(pathname: string): string | null {
   return match ? match[1].toLowerCase() : null;
 }
 
+export function isBrandDeckRoute(pathname: string): boolean {
+  return pathname.replace(/\/+$/, '').toLowerCase() === '/brand-deck';
+}
+
 export function generateReferenceCode(prefix = 'SS'): string {
   const num = Math.floor(100000 + Math.random() * 900000);
   return `${prefix}-${num}`;

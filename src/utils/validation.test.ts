@@ -1,8 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {
+  CITY_BRANCHES,
+  COURSES,
+  HYDERABAD_BRANCHES,
+  INITIAL_TESTIMONIALS,
+} from '../data/instituteData';
 import { mergeTestimonials } from './apiClient';
 import {
   generateInitials,
+  isBrandDeckRoute,
   isValidEmail,
   isValidPhone,
   parseCourseSlugFromPath,
@@ -94,6 +101,9 @@ test('generateInitials and parseCourseSlugFromPath behave deterministically', ()
   assert.equal(parseCourseSlugFromPath('/courses/aws-devops'), 'aws-devops');
   assert.equal(parseCourseSlugFromPath('/courses/linux-administration/'), 'linux-administration');
   assert.equal(parseCourseSlugFromPath('/'), null);
+  assert.equal(isBrandDeckRoute('/brand-deck'), true);
+  assert.equal(isBrandDeckRoute('/brand-deck/'), true);
+  assert.equal(isBrandDeckRoute('/'), false);
 });
 
 test('mergeTestimonials deduplicates matching author and quote pairs', () => {
@@ -133,4 +143,42 @@ test('mergeTestimonials deduplicates matching author and quote pairs', () => {
   assert.equal(merged[0].id, 'sb-1');
   assert.equal(merged[1].id, 'init-2');
 });
+
+test('catalog includes all 21 courses, 5 city branches, 4 Hyderabad branches, and 5-star reviews', () => {
+  assert.equal(COURSES.length, 21);
+  const titles = COURSES.map((c) => c.title);
+  for (const expectedTitle of [
+    'DevOps with Multi-Cloud',
+    'Power BI',
+    'SRE',
+    'Snowflake',
+    'AI & Claude Training & Gen-AI',
+    'AI DevOps with Multi-Cloud',
+    'Data Analytics with AI',
+    'KubOps',
+    'FinOps',
+    'Java Fullstack (Web Developer Course)',
+    'Fullstack Python with AI',
+  ]) {
+    assert.ok(titles.includes(expectedTitle), `Missing extra course: ${expectedTitle}`);
+  }
+
+  assert.deepEqual(
+    CITY_BRANCHES.map((b) => b.city),
+    ['Hyderabad', 'Mumbai', 'Bengaluru', 'Chennai', 'Pune']
+  );
+
+  assert.deepEqual(
+    HYDERABAD_BRANCHES.map((h) => h.name),
+    ['Miyapur (Corporate Office)', 'KPHB', 'Ameerpet', 'Dilsukhnagar']
+  );
+
+  assert.ok(INITIAL_TESTIMONIALS.every((t) => t.rating === 5));
+  const focuses = INITIAL_TESTIMONIALS.map((t) => t.highlightFocus).filter(Boolean);
+  assert.ok(focuses.includes('Training'));
+  assert.ok(focuses.includes('Training Institute'));
+  assert.ok(focuses.includes('Digital Training'));
+  assert.ok(focuses.includes('Videos & Pictures'));
+});
+
 

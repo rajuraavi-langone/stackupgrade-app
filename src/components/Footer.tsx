@@ -4,16 +4,17 @@ import { StackSoulLogo } from './StackSoulLogo';
 interface FooterProps {
   onNavigateHome: (sectionId?: string) => void;
   onNavigateCourse: (slug: string) => void;
+  onOpenBrandDeck: () => void;
 }
 
-export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
+export function Footer({ onNavigateHome, onNavigateCourse, onOpenBrandDeck }: FooterProps) {
   const whatsappUrl = `https://wa.me/${INSTITUTE_CONTACT.whatsappNumber}`;
 
   return (
     <footer className="bg-white border-t border-slate-900/[0.08] text-slate-600">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-4 space-y-4">
+          <div className="md:col-span-3 space-y-4">
             <a
               href="/"
               aria-label="StackUpgrade Home"
@@ -68,9 +69,9 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-5 space-y-3">
             <h2 className="font-display text-sm font-bold text-[#0F172A]">Courses</h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {COURSES.map((course) => (
                 <li key={course.slug}>
                   <a
@@ -141,6 +142,18 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/#branches"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHome('branches');
+                  }}
+                  className="hover:text-[#0F766E] transition-colors"
+                >
+                  Branches
+                </a>
+              </li>
+              <li>
+                <a
                   href="/#contact"
                   onClick={(e) => {
                     e.preventDefault();
@@ -151,11 +164,23 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
                   Contact &amp; Enquiry
                 </a>
               </li>
+              <li>
+                <a
+                  href="/brand-deck"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenBrandDeck();
+                  }}
+                  className="hover:text-[#0F766E] transition-colors"
+                >
+                  Why StackUpgrade &amp; Logo PPT
+                </a>
+              </li>
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h2 className="font-display text-sm font-bold text-[#0F172A]">Contact Details</h2>
+          <div className="md:col-span-2 space-y-3">
+            <h2 className="font-display text-sm font-bold text-[#0F172A]">Contact &amp; Branches</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <a
@@ -168,12 +193,19 @@ export function Footer({ onNavigateHome, onNavigateCourse }: FooterProps) {
               <li>
                 <a
                   href={INSTITUTE_CONTACT.emailHref}
-                  className="font-mono hover:text-[#0F766E] transition-colors"
+                  className="font-mono hover:text-[#0F766E] transition-colors break-all"
                 >
                   {INSTITUTE_CONTACT.email}
                 </a>
               </li>
-              <li>{INSTITUTE_CONTACT.location}</li>
+              <li className="text-xs text-slate-600 leading-relaxed pt-1">
+                <span className="font-semibold text-[#0F172A]">Hyderabad:</span> Miyapur
+                (Corporate Office), KPHB, Ameerpet, Dilsukhnagar
+              </li>
+              <li className="text-xs text-slate-600 leading-relaxed">
+                <span className="font-semibold text-[#0F172A]">Branches:</span> Mumbai · Bengaluru
+                · Chennai · Hyderabad · Pune
+              </li>
             </ul>
           </div>
         </div>

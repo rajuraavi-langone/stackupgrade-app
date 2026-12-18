@@ -6,12 +6,14 @@ interface WhyChooseSectionProps {
   onOpenEnquire: () => void;
   onJumpToTestimonials: () => void;
   onNavigateCourse: (slug: string) => void;
+  onOpenBrandDeck: () => void;
 }
 
 export function WhyChooseSection({
   onOpenEnquire,
   onJumpToTestimonials,
   onNavigateCourse,
+  onOpenBrandDeck,
 }: WhyChooseSectionProps) {
   return (
     <section id="why-choose" className="bg-[#F7F9FC] border-b border-slate-200/80">
@@ -137,6 +139,14 @@ export function WhyChooseSection({
                   <span>Read success stories</span>
                   <ArrowRight className="w-4 h-4 text-[#0F766E]" />
                 </button>
+                <button
+                  type="button"
+                  onClick={onOpenBrandDeck}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-[#0F766E] bg-white hover:bg-teal-50 border border-teal-200 rounded-lg transition-colors cursor-pointer"
+                >
+                  <span>Why StackUpgrade &amp; Logo PPT</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
@@ -173,7 +183,7 @@ export function WhyChooseSection({
                 </div>
 
                 <div className="pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-500">
-                  {COURSES.map((c, idx) => (
+                  {COURSES.slice(0, 12).map((c, idx) => (
                     <span key={c.slug} className="inline-flex items-center gap-3">
                       <button
                         type="button"
@@ -182,7 +192,7 @@ export function WhyChooseSection({
                       >
                         {c.shortName}
                       </button>
-                      {idx < COURSES.length - 1 && (
+                      {idx < 11 && (
                         <span aria-hidden="true" className="text-slate-300">
                           ·
                         </span>

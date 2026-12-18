@@ -10,6 +10,8 @@ import {
   validateCorporateForm,
   validateReviewForm,
 } from './src/utils/validation.ts';
+import { buildBrandDeckPptxBuffer } from './src/utils/brandDeckPptx.ts';
+import { buildBrandDeckPdfBuffer } from './src/utils/brandDeckPdf.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
@@ -83,6 +85,41 @@ async function startServer() {
   app.get('/api/health', (_req: Request, res: Response) => {
     const supabase = getSupabaseClient();
     res.json({ ok: true, configured: Boolean(supabase) });
+  });
+
+  app.get('/api/brand-deck.pptx', async (_req: Request, res: Response) => {
+    try {
+      const buffer = await buildBrandDeckPptxBuffer();
+      res.setHeader(
+        'Content-Type',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+      );
+      res.setHeader(
+        'Content-Disposition',
+        'attachment; filename="StackUpgrade-Why-Choose-and-Logo-Guide.pptx"'
+      );
+      res.setHeader('Content-Length', String(buffer.length));
+      return res.send(buffer);
+    } catch (err) {
+      console.error('PPTX generation error:', err);
+      return res.status(500).json({ error: 'Unable to generate presentation file.' });
+    }
+  });
+
+  app.get('/api/brand-deck.pdf', async (_req: Request, res: Response) => {
+    try {
+      const buffer = await buildBrandDeckPdfBuffer();
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader(
+        'Content-Disposition',
+        'attachment; filename="StackUpgrade-Why-Choose-and-Logo-Guide.pdf"'
+      );
+      res.setHeader('Content-Length', String(buffer.length));
+      return res.send(buffer);
+    } catch (err) {
+      console.error('PDF generation error:', err);
+      return res.status(500).json({ error: 'Unable to generate PDF file.' });
+    }
   });
 
   app.post('/api/enquiries', async (req: Request, res: Response) => {

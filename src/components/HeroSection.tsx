@@ -174,7 +174,7 @@ export function HeroSection({
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/15">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-slate-300">
-                  {COURSES.map((c, idx) => (
+                  {COURSES.slice(0, 7).map((c) => (
                     <span key={c.slug} className="inline-flex items-center gap-2.5">
                       <button
                         type="button"
@@ -183,13 +183,18 @@ export function HeroSection({
                       >
                         {c.shortName}
                       </button>
-                      {idx < COURSES.length - 1 && (
-                        <span aria-hidden="true" className="text-slate-500">
-                          ·
-                        </span>
-                      )}
+                      <span aria-hidden="true" className="text-slate-500">
+                        ·
+                      </span>
                     </span>
                   ))}
+                  <button
+                    type="button"
+                    onClick={onExploreCourses}
+                    className="text-[#2DD4BF] hover:text-[#FBBF24] font-semibold transition-colors cursor-pointer"
+                  >
+                    +{COURSES.length - 7} More Tracks
+                  </button>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">

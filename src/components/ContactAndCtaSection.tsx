@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Phone, Mail, MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
-import { COURSES, INSTITUTE_CONTACT } from '../data/instituteData';
+import { Phone, Mail, MapPin, Building2, CheckCircle2, ArrowRight } from 'lucide-react';
+import { CITY_BRANCHES, COURSES, HYDERABAD_BRANCHES, INSTITUTE_CONTACT } from '../data/instituteData';
 import { ApiSubmissionError, submitEnquiry } from '../utils/apiClient';
 import { validateCallbackForm } from '../utils/validation';
 import { StackSoulLogo } from './StackSoulLogo';
@@ -19,6 +19,10 @@ export function ContactAndCtaSection({ onOpenEnquire }: ContactAndCtaSectionProp
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [activeCityId, setActiveCityId] = useState<string>('hyderabad');
+
+  const activeBranch =
+    CITY_BRANCHES.find((branch) => branch.id === activeCityId) || CITY_BRANCHES[0];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,9 +114,12 @@ export function ContactAndCtaSection({ onOpenEnquire }: ContactAndCtaSectionProp
                 <div className="flex items-start gap-3.5 p-4 rounded-xl bg-[#F7F9FC] border border-slate-200/80">
                   <MapPin className="w-4 h-4 text-[#0F766E] mt-1 shrink-0" />
                   <div>
-                    <div className="text-xs text-slate-500">Location</div>
+                    <div className="text-xs text-slate-500">Corporate Office &amp; Branches</div>
                     <div className="text-sm font-semibold text-[#0F172A]">
-                      {INSTITUTE_CONTACT.location}
+                      {INSTITUTE_CONTACT.headquarters}
+                    </div>
+                    <div className="text-xs text-slate-600 mt-1">
+                      Branches: Mumbai · Bengaluru · Chennai · Hyderabad · Pune
                     </div>
                   </div>
                 </div>
@@ -268,6 +275,132 @@ export function ContactAndCtaSection({ onOpenEnquire }: ContactAndCtaSectionProp
                       </button>
                     </form>
                   )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="branches" className="mt-16 pt-14 border-t border-slate-200/80 space-y-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
+                  Pan-India Presence · Branches
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] text-balance">
+                  5 India Cities &amp; Dedicated Centers in Hyderabad
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Train with us online across India or visit our Hyderabad hubs anchored by our
+                  Corporate Office in Miyapur.
+                </p>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Filter StackUpgrade city branches"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 border border-slate-200/80 rounded-lg max-w-full"
+              >
+                {CITY_BRANCHES.map((branch) => {
+                  const selected = branch.id === activeCityId;
+                  return (
+                    <button
+                      key={branch.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActiveCityId(branch.id)}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        selected
+                          ? 'bg-[#0F766E] text-white shadow-xs'
+                          : 'text-slate-700 hover:text-[#0F172A]'
+                      }`}
+                    >
+                      {branch.city}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <div className="lg:col-span-5 bg-[#0F1E3D] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-3 text-xs font-mono text-[#2DD4BF]">
+                    <span>{activeBranch.tag}</span>
+                    <span>Branch Active</span>
+                  </div>
+                  <h4 className="font-display text-2xl font-bold text-white">
+                    StackUpgrade {activeBranch.city}
+                  </h4>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    {activeBranch.addressNote}
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-4 border-t border-white/10">
+                  <div className="text-xs font-mono text-slate-400">Branch Highlights</div>
+                  <ul className="space-y-2 text-xs text-slate-200">
+                    {activeBranch.highlights.map((item) => (
+                      <li key={item} className="flex items-center gap-2">
+                        <Building2 className="w-3.5 h-3.5 text-[#FBBF24] shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 bg-[#F7F9FC] border border-slate-200/90 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-slate-200/80">
+                  <div>
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#0F766E] font-semibold">
+                      Branches in Hyderabad
+                    </div>
+                    <h4 className="font-display text-xl font-bold text-[#0F172A] mt-0.5">
+                      Hyderabad Training Centers &amp; Corporate Office
+                    </h4>
+                  </div>
+                  <span className="text-xs font-mono text-slate-500">
+                    4 Hyderabad Locations
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {HYDERABAD_BRANCHES.map((center, index) => (
+                    <div
+                      key={center.id}
+                      className={`rounded-xl p-4 border transition-colors ${
+                        index === 0
+                          ? 'bg-white border-teal-300'
+                          : 'bg-white border-slate-200/90'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#0F766E] mb-1">
+                        <span>{center.role}</span>
+                        <span className="text-slate-400 tabular-nums">0{index + 1}</span>
+                      </div>
+                      <div className="font-display text-base font-bold text-[#0F172A]">
+                        {center.name}
+                      </div>
+                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                        {center.areaNote}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+                  <span>
+                    All 5 City Branches: Mumbai · Bengaluru · Chennai · Hyderabad · Pune
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onOpenEnquire}
+                    className="font-semibold text-[#0F766E] hover:text-[#115E59] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Book Campus Visit / Demo</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </div>
